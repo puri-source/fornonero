@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forno Nero — Trattoria al Fuoco | Wood-Fired Italian Dining</title>
+<meta name="description" content="Forno Nero — a premium Italian trattoria built around a 450°C brick hearth and 14-hour slow-fermented dough. Reserve your table tonight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Syne:wght@500;600;700;800&family=Sora:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --charcoal:#15130F;
+    --charcoal-soft:#1D1A14;
+    --cream:#F6EFE2;
+    --cream-dim:#C9C0AE;
+    --burgundy:#5A1620;
+    --burgundy-soft:#7A2330;
+    --olive:#454E36;
+    --ember:#C99A4A;
+    --ember-dim:#8C6E3A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Sora',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  body.lock{ overflow:hidden; height:100vh; }
+  .font-display{font-family:'Cormorant Garamond',serif;}
+  .font-label{font-family:'Syne',sans-serif;}
+ 
+  .eyebrow{
+    font-family:'Syne',sans-serif;
+    font-weight:600;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    font-size:0.68rem;
+    color:var(--ember);
+  }
+ 
+  .hairline{
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--ember-dim) 20%, var(--ember-dim) 80%, transparent);
+  }
+ 
+  /* Signature element: slow-breathing ember glow */
+  .ember-glow{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 40% at 50% 62%, rgba(201,154,74,0.16), transparent 70%),
+      radial-gradient(ellipse 35% 25% at 42% 70%, rgba(90,22,32,0.35), transparent 70%);
+    animation: breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{ opacity:0.55; }
+    50%{ opacity:1; }
+  }
+ 
+  .grain{
+    position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+ 
+  .btn-primary{
+    background:var(--ember);
+    color:var(--charcoal);
+    font-family:'Syne',sans-serif;
+    font-weight:600;
+    letter-spacing:0.08em;
+    transition:transform .45s cubic-bezier(.16,1,.3,1), background .45s ease, box-shadow .45s ease;
+  }
+  .btn-primary:hover{ background:#DCAE5E; transform:translateY(-2px); box-shadow:0 10px 30px -10px rgba(201,154,74,0.5); }
+ 
+  .btn-ghost{
+    border:1px solid var(--ember-dim);
+    color:var(--cream);
+    font-family:'Syne',sans-serif;
+    letter-spacing:0.08em;
+    transition:border-color .4s ease, background .4s ease;
+  }
+  .btn-ghost:hover{ border-color:var(--ember); background:rgba(201,154,74,0.06); }
+ 
+  .leader{
+    flex:1;
+    border-bottom:1px dotted rgba(201,192,174,0.35);
+    margin:0 0.6em;
+    transform:translateY(-4px);
+  }
+ 
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+ 
+  .menu-card{
+    transition: transform .5s cubic-bezier(.16,1,.3,1);
+  }
+ 
+  .tab-btn{
+    font-family:'Syne',sans-serif;
+    letter-spacing:0.1em;
+    color:var(--cream-dim);
+    transition:color .35s ease;
+    position:relative;
+  }
+  .tab-btn::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:-10px;
+    height:1px; background:var(--ember);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .4s cubic-bezier(.16,1,.3,1);
+  }
+  .tab-btn.active{ color:var(--ember); }
+  .tab-btn.active::after{ transform:scaleX(1); }
+ 
+  .sticky-cta{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    backdrop-filter:blur(10px);
+    background:rgba(21,19,15,0.9);
+    border-top:1px solid rgba(201,154,74,0.25);
+  }
+ 
+  @media (min-width: 768px){ .sticky-cta{ display:none; } }
+ 
+  /* ---------- PRELOADER ---------- */
+  #preloader{
+    position:fixed; inset:0; z-index:999;
+    background:#0B0A08;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform 1s cubic-bezier(.76,0,.24,1);
+  }
+  #preloader.leaving{ transform:translateY(-100%); }
+  #preloader .pl-word{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:300;
+    font-size:clamp(1.6rem,4.5vw,2.6rem);
+    color:var(--cream-dim);
+    letter-spacing:0.04em;
+    opacity:0;
+    position:absolute;
+    animation: pl-fade 5.4s ease-in-out forwards;
+  }
+  #preloader .pl-word:nth-child(1){ animation-delay:0s; }
+  #preloader .pl-word:nth-child(2){ animation-delay:1.3s; }
+  #preloader .pl-word:nth-child(3){ animation-delay:2.6s; }
+  #preloader .pl-mark{
+    position:absolute;
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    letter-spacing:0.05em;
+    font-size:clamp(1.2rem,3vw,1.6rem);
+    color:var(--ember);
+    opacity:0;
+    animation: pl-fade-final .9s ease forwards;
+    animation-delay:3.9s;
+  }
+  @keyframes pl-fade{
+    0%{ opacity:0; filter:blur(6px); }
+    18%{ opacity:1; filter:blur(0); }
+    42%{ opacity:1; }
+    62%{ opacity:0; filter:blur(6px); }
+    100%{ opacity:0; }
+  }
+  @keyframes pl-fade-final{
+    0%{ opacity:0; transform:scale(0.96); }
+    100%{ opacity:1; transform:scale(1); }
+  }
+  #preloader .pl-ember{
+    position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 40% 30% at 50% 55%, rgba(201,154,74,0.14), transparent 70%);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce){
+    #preloader .pl-word, #preloader .pl-mark{ animation:none; opacity:1; position:static; display:block; margin-bottom:0.5rem; }
+  }
+ 
+  /* ---------- HERO VIDEO ---------- */
+  .hero-video-wrap{ position:absolute; inset:0; overflow:hidden; }
+  .hero-video-wrap video{
+    width:100%; height:100%; object-fit:cover;
+    filter:saturate(0.9) brightness(0.55);
+  }
+  .hero-overlay{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(0deg, rgba(15,13,9,0.96) 0%, rgba(15,13,9,0.55) 42%, rgba(15,13,9,0.35) 100%),
+      linear-gradient(90deg, rgba(15,13,9,0.55), transparent 55%);
+  }
+ 
+  /* ---------- CRAFT SECTION ---------- */
+  .craft-num{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;
+    color:var(--ember-dim);
+  }
+  .craft-quote{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+  }
+ 
+  /* ---------- RESERVATION FORM ---------- */
+  .field-label{
+    font-family:'Syne',sans-serif;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-size:0.62rem;
+    color:var(--cream-dim);
+  }
+  .lux-input{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(246,239,226,0.25);
+    color:var(--cream);
+    font-family:'Sora',sans-serif;
+    font-weight:300;
+    font-size:0.95rem;
+    padding:0.7rem 0.1rem;
+    transition:border-color .4s ease;
+    color-scheme: dark;
+  }
+  .lux-input:focus{ outline:none; border-color:var(--ember); }
+  .lux-input::placeholder{ color:rgba(246,239,226,0.35); }
+  .lux-select{ appearance:none; -webkit-appearance:none; }
+  .select-wrap{ position:relative; }
+  .select-wrap::after{
+    content:'⌄'; position:absolute; right:0.2rem; bottom:0.7rem;
+    color:var(--ember); pointer-events:none; font-size:1rem;
+  }
+  textarea.lux-input{ resize:none; }
+ 
+  .submit-btn{
+    position:relative; overflow:hidden;
+    background:var(--ember); color:var(--charcoal);
+    font-family:'Syne',sans-serif; font-weight:700; letter-spacing:0.1em;
+    transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease;
+  }
+  .submit-btn:hover{ transform:translateY(-2px); box-shadow:0 14px 34px -12px rgba(201,154,74,0.55); }
+  .submit-btn span{ position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:0.5rem; }
+  .submit-btn .arrow{ transition:transform .4s cubic-bezier(.16,1,.3,1); }
+  .submit-btn:hover .arrow{ transform:translateX(5px); }
+ 
+  .confirm-msg{
+    transition:opacity .5s ease, transform .5s ease;
+  }
+ 
+  @media (prefers-reduced-motion: reduce){
+    .ember-glow{animation:none;}
+    .reveal{transition:none; opacity:1; transform:none;}
+  }
+ 
+  /* ---------- DISH TRIGGERS ---------- */
+  .dish-trigger{
+    cursor:pointer;
+    border:none; padding:0; margin:0; background:none; display:block; width:100%;
+    position:relative;
+  }
+  .dish-trigger:focus-visible{ outline:2px solid var(--ember); outline-offset:4px; }
+  .dish-trigger .zoom-hint{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(21,19,15,0.0);
+    opacity:0; transition:opacity .4s ease, background .4s ease;
+  }
+  .dish-trigger:hover .zoom-hint, .dish-trigger:focus-visible .zoom-hint{
+    opacity:1; background:rgba(21,19,15,0.28);
+  }
+  .zoom-hint span{
+    font-family:'Syne',sans-serif; letter-spacing:0.18em; text-transform:uppercase;
+    font-size:0.62rem; color:var(--cream);
+    border:1px solid rgba(246,239,226,0.5); padding:0.6em 1.1em;
+    transform:translateY(6px); transition:transform .4s ease;
+  }
+  .dish-trigger:hover .zoom-hint span, .dish-trigger:focus-visible .zoom-hint span{ transform:translateY(0); }
+ 
+  .thumb-trigger{
+    width:64px; height:64px; flex-shrink:0; border-radius:2px; overflow:hidden;
+    margin-right:1.1rem; position:relative;
+  }
+  .thumb-trigger img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .thumb-trigger:hover img{ transform:scale(1.12); }
+ 
+  /* ---------- DISH MODAL ---------- */
+  .dish-modal{
+    position:fixed; inset:0; z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    padding:1.25rem;
+    opacity:0; pointer-events:none;
+    transition:opacity .4s ease;
+  }
+  .dish-modal.open{ opacity:1; pointer-events:auto; }
+  .dish-modal-backdrop{
+    position:absolute; inset:0;
+    background:rgba(11,10,8,0.86);
+    backdrop-filter:blur(6px);
+  }
+  .dish-modal-panel{
+    position:relative;
+    width:100%; max-width:760px;
+    max-height:88vh; overflow-y:auto;
+    background:var(--charcoal-soft);
+    border:1px solid rgba(201,154,74,0.2);
+    display:grid;
+    grid-template-columns:1fr;
+    transform:translateY(18px) scale(0.98);
+    opacity:0;
+    transition:transform .5s cubic-bezier(.16,1,.3,1), opacity .5s ease;
+  }
+  .dish-modal.open .dish-modal-panel{ transform:translateY(0) scale(1); opacity:1; }
+  @media (min-width:700px){
+    .dish-modal-panel{ grid-template-columns: 1fr 1fr; max-height:80vh; }
+  }
+  .dish-modal-image{ aspect-ratio:4/3; overflow:hidden; }
+  @media (min-width:700px){ .dish-modal-image{ aspect-ratio:auto; height:100%; } }
+  .dish-modal-image img{ width:100%; height:100%; object-fit:cover; }
+  .dish-modal-body{ padding:2.2rem 2rem 2.4rem; }
+  .dish-modal-close{
+    position:absolute; top:0.9rem; right:0.9rem; z-index:2;
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(21,19,15,0.6); border:1px solid rgba(246,239,226,0.25);
+    color:var(--cream); font-size:1.1rem; line-height:1;
+    transition:border-color .35s ease, background .35s ease;
+  }
+  .dish-modal-close:hover{ border-color:var(--ember); background:rgba(21,19,15,0.85); }
+  .dish-tags{ display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.4rem; }
+  .dish-tag{
+    font-family:'Syne',sans-serif; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--cream-dim); border:1px solid rgba(246,239,226,0.2); padding:0.35em 0.8em; border-radius:2px;
+  }
+</style>
+</head>
+<body class="pb-20 md:pb-0 lock">
+ 
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-ember"></div>
+  <span class="pl-word">Fire.</span>
+  <span class="pl-word">Flour.</span>
+  <span class="pl-word">Time.</span>
+  <span class="pl-mark font-display italic">Forno Nero</span>
+</div>
+ 
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50">
+  <div class="grain"></div>
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between" style="background:linear-gradient(180deg, rgba(21,19,15,0.85), transparent);">
+    <a href="#home" class="font-display text-2xl tracking-wide" style="color:var(--cream)">Forno <em class="not-italic" style="color:var(--ember)">Nero</em></a>
+    <div class="hidden md:flex items-center gap-10 eyebrow">
+      <a href="#the-craft" class="hover:text-[var(--cream)] transition-colors">The Craft</a>
+      <a href="#signature" class="hover:text-[var(--cream)] transition-colors">Signature</a>
+      <a href="#menu" class="hover:text-[var(--cream)] transition-colors">Menu</a>
+      <a href="#visit" class="hover:text-[var(--cream)] transition-colors">Visit</a>
+    </div>
+    <a href="#reserve" class="hidden md:inline-block btn-primary text-xs px-6 py-3">Reserve</a>
+  </nav>
+</header>
+ 
+<!-- HERO -->
+<section id="home" class="relative min-h-[100svh] flex items-end overflow-hidden">
+  <div class="hero-video-wrap">
+    <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1600&auto=format&fit=crop">
+      <source src="https://cdn.coverr.co/videos/coverr-cooking-pasta-in-a-pan-2658/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="ember-glow"></div>
+  <div class="grain"></div>
+ 
+  <div class="relative w-full max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28 pt-40">
+    <p class="eyebrow mb-6 reveal">Wood-Fired Trattoria — Est. 2009</p>
+    <h1 class="font-display leading-[0.95] reveal" style="font-size:clamp(3rem,9vw,7.5rem); color:var(--cream)">
+      Fire. Flour.<br>
+      <em class="font-light" style="color:var(--ember)">Time.</em>
+    </h1>
+    <p class="mt-8 max-w-md text-[0.95rem] leading-relaxed reveal" style="color:var(--cream-dim)">
+      Every dish begins at a brick hearth lit before dawn, and pasta hand-kneaded each morning — no shortcuts, no formulas.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-4 reveal">
+      <a href="#reserve" class="btn-primary text-xs px-8 py-4">Reserve a Table</a>
+      <a href="#menu" class="btn-ghost text-xs px-8 py-4">View the Menu</a>
+    </div>
+  </div>
+ 
+  <div class="absolute bottom-6 right-6 md:right-10 eyebrow tracking-[0.3em] hidden md:block" style="writing-mode:vertical-rl; color:var(--cream-dim)">
+    Scroll
+  </div>
+</section>
+ 
+<!-- THE CRAFT / OUR STORY -->
+<section id="the-craft" class="relative py-28 md:py-40" style="background:var(--charcoal)">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+ 
+    <div class="reveal mb-20 md:mb-28">
+      <p class="eyebrow mb-5">Our Story</p>
+      <h2 class="font-display leading-[1.02]" style="font-size:clamp(2.4rem,6vw,4.6rem); color:var(--cream); max-width:16ch">
+        Two ingredients, <span class="craft-quote" style="color:var(--ember)">one element</span>, and the patience to wait.
+      </h2>
+    </div>
+ 
+    <div class="grid md:grid-cols-12 gap-y-20 md:gap-x-12">
+      <div class="md:col-span-4 reveal">
+        <span class="craft-num text-6xl">01</span>
+        <h3 class="font-display text-2xl mt-6 mb-4" style="color:var(--cream)">The Slow Hours</h3>
+        <p class="text-sm leading-7" style="color:var(--cream-dim)">
+          Our dough rests for fourteen hours before it ever sees the bench. Cold, unhurried fermentation builds
+          the depth a fast dough never can — a faint sourness, an open crumb, a crust that shatters rather than snaps.
+        </p>
+      </div>
+ 
+      <div class="md:col-span-4 md:col-start-5 reveal">
+        <div class="aspect-[3/4] overflow-hidden rounded-sm">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1200&auto=format&fit=crop" alt="Hands kneading slow-fermented dough on a floured surface" class="w-full h-full object-cover">
+        </div>
+      </div>
+ 
+      <div class="md:col-span-3 md:col-start-10 reveal flex flex-col justify-center">
+        <span class="craft-num text-6xl">02</span>
+        <h3 class="font-display text-2xl mt-6 mb-4" style="color:var(--cream)">The Alchemy of Heat</h3>
+        <p class="text-sm leading-7" style="color:var(--cream-dim)">
+          A brick hearth burns at 450°C, fed by oak and olive wood. Ninety seconds is all it takes —
+          long enough for char, never long enough to dry. The fire is read, not timed.
+        </p>
+      </div>
+    </div>
+ 
+    <div class="hairline my-20 reveal"></div>
+ 
+    <blockquote class="reveal text-center max-w-2xl mx-auto">
+      <p class="craft-quote" style="font-size:clamp(1.4rem,3vw,2rem); color:var(--cream); line-height:1.5">
+        "We don't control the fire. We listen to it, and we cook on its terms."
+      </p>
+      <footer class="eyebrow mt-6" style="color:var(--ember-dim)">— Head Chef, Forno Nero</footer>
+    </blockquote>
+  </div>
+</section>
+ 
+<!-- PHILOSOPHY -->
+<section id="philosophy" class="relative py-28 md:py-36" style="background:var(--charcoal-soft)">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-12 gap-12 items-center">
+    <div class="md:col-span-5 reveal">
+      <div class="hairline mb-6 w-16"></div>
+      <p class="eyebrow mb-5">Our Philosophy</p>
+      <h2 class="font-display text-4xl md:text-5xl leading-tight" style="color:var(--cream)">
+        Simplicity is<br>the true luxury
+      </h2>
+      <p class="mt-7 text-sm leading-7" style="color:var(--cream-dim)">
+        San Marzano tomatoes, 00 flour, and cold-pressed olive oil from a single estate — all flown in weekly from
+        southern Italy. We add nothing that isn't necessary, so the original flavors can speak for themselves.
+      </p>
+      <div class="mt-10 grid grid-cols-3 gap-6 text-center">
+        <div>
+          <p class="font-display text-3xl" style="color:var(--ember)">14</p>
+          <p class="eyebrow mt-1 text-[0.6rem]">Hr Fermentation</p>
+        </div>
+        <div>
+          <p class="font-display text-3xl" style="color:var(--ember)">450°</p>
+          <p class="eyebrow mt-1 text-[0.6rem]">Brick Hearth</p>
+        </div>
+        <div>
+          <p class="font-display text-3xl" style="color:var(--ember)">100%</p>
+          <p class="eyebrow mt-1 text-[0.6rem]">Imported Italian</p>
+        </div>
+      </div>
+    </div>
+    <div class="md:col-span-7 reveal">
+      <div class="relative aspect-[4/3] rounded-sm overflow-hidden" style="background:linear-gradient(135deg,#2A2218,#181410)">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1600&auto=format&fit=crop" alt="Brick wood-fired oven baking a pizza, warm orange flame" class="w-full h-full object-cover opacity-90">
+        <div class="absolute inset-0" style="background:linear-gradient(0deg, rgba(21,19,15,0.5), transparent 50%)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SIGNATURE DISHES -->
+<section id="signature" class="relative py-28 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 reveal">
+      <div>
+        <p class="eyebrow mb-5">What We're Known For</p>
+        <h2 class="font-display text-4xl md:text-5xl" style="color:var(--cream)">Signature Dishes</h2>
+      </div>
+      <a href="#menu" class="eyebrow mt-6 md:mt-0 hover:text-[var(--cream)] transition-colors" style="color:var(--ember)">View Full Menu →</a>
+    </div>
+ 
+    <div class="grid md:grid-cols-3 gap-10">
+      <article class="reveal">
+        <button type="button" class="dish-trigger aspect-[3/4] overflow-hidden rounded-sm" data-dish="tagliatelle-tartufo" aria-label="View details for Tagliatelle al Tartufo Nero">
+          <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop" alt="Black truffle tagliatelle" class="w-full h-full object-cover hover:scale-105 transition-transform duration-[1.2s] ease-out">
+          <span class="zoom-hint"><span>View Dish</span></span>
+        </button>
+        <p class="eyebrow mt-5 mb-2">Fresh Pasta</p>
+        <h3 class="font-display text-2xl" style="color:var(--cream)">Tagliatelle al Tartufo Nero</h3>
+        <p class="mt-2 text-sm leading-6" style="color:var(--cream-dim)">Hand-cut tagliatelle, brown butter, fresh shaved black truffle</p>
+        <p class="mt-3 font-display text-lg" style="color:var(--ember)">฿680</p>
+      </article>
+ 
+      <article class="reveal">
+        <button type="button" class="dish-trigger aspect-[3/4] overflow-hidden rounded-sm" data-dish="margherita-fuoco" aria-label="View details for Margherita del Fuoco">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1200&auto=format&fit=crop" alt="Wood-fired margherita pizza" class="w-full h-full object-cover hover:scale-105 transition-transform duration-[1.2s] ease-out">
+          <span class="zoom-hint"><span>View Dish</span></span>
+        </button>
+        <p class="eyebrow mt-5 mb-2">From the Hearth</p>
+        <h3 class="font-display text-2xl" style="color:var(--cream)">Margherita del Fuoco</h3>
+        <p class="mt-2 text-sm leading-6" style="color:var(--cream-dim)">San Marzano tomato, fresh burrata, organic basil</p>
+        <p class="mt-3 font-display text-lg" style="color:var(--ember)">฿380</p>
+      </article>
+ 
+      <article class="reveal">
+        <button type="button" class="dish-trigger aspect-[3/4] overflow-hidden rounded-sm" data-dish="tiramisu-nonna" aria-label="View details for Tiramisù della Nonna">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=1200&auto=format&fit=crop" alt="Tiramisu served in a glass" class="w-full h-full object-cover hover:scale-105 transition-transform duration-[1.2s] ease-out">
+          <span class="zoom-hint"><span>View Dish</span></span>
+        </button>
+        <p class="eyebrow mt-5 mb-2">Dolci</p>
+        <h3 class="font-display text-2xl" style="color:var(--cream)">Tiramisù della Nonna</h3>
+        <p class="mt-2 text-sm leading-6" style="color:var(--cream-dim)">Hand-whipped mascarpone, dark-roast espresso, bitter cocoa</p>
+        <p class="mt-3 font-display text-lg" style="color:var(--ember)">฿220</p>
+      </article>
+    </div>
+  </div>
+</section>
+ 
+<!-- MENU SECTION -->
+<section id="menu" class="relative py-28 md:py-36" style="background:var(--charcoal-soft)">
+  <div class="max-w-4xl mx-auto px-6 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <p class="eyebrow mb-5">Digital Menu</p>
+      <h2 class="font-display text-4xl md:text-5xl" style="color:var(--cream)">The Menu</h2>
+      <p class="mt-4 text-sm" style="color:var(--cream-dim)">Seasonal and subject to change — last updated June 2026</p>
+    </div>
+ 
+    <!-- Tabs -->
+    <div class="flex justify-center gap-8 md:gap-12 mb-14 overflow-x-auto pb-2 reveal" id="tabs">
+      <button class="tab-btn active text-xs py-2 whitespace-nowrap" data-tab="antipasti">Antipasti</button>
+      <button class="tab-btn text-xs py-2 whitespace-nowrap" data-tab="pasta">Pasta</button>
+      <button class="tab-btn text-xs py-2 whitespace-nowrap" data-tab="forno">From the Hearth</button>
+      <button class="tab-btn text-xs py-2 whitespace-nowrap" data-tab="dolci">Dolci</button>
+    </div>
+ 
+    <!-- Panels -->
+    <div id="panel-antipasti" class="menu-panel space-y-8">
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="burrata" aria-label="View details for Burrata e Pomodorini">
+          <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?q=80&w=300&auto=format&fit=crop" alt="Burrata e Pomodorini">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Burrata e Pomodorini</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Fresh burrata, roasted cherry tomatoes, basil oil</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">390</span>
+      </div>
+      <div class="hairline"></div>
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="carpaccio" aria-label="View details for Carpaccio di Manzo">
+          <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=300&auto=format&fit=crop" alt="Carpaccio di Manzo">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Carpaccio di Manzo</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Thin-sliced beef tenderloin, parmesan shavings, arugula, truffle oil</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">450</span>
+      </div>
+      <div class="hairline"></div>
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="polpo" aria-label="View details for Polpo alla Griglia">
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=300&auto=format&fit=crop" alt="Polpo alla Griglia">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Polpo alla Griglia</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Charcoal-grilled octopus, smashed potato, smoked paprika</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">520</span>
+      </div>
+    </div>
+ 
+    <div id="panel-pasta" class="menu-panel space-y-8 hidden">
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="tagliatelle-tartufo" aria-label="View details for Tagliatelle al Tartufo Nero">
+          <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=300&auto=format&fit=crop" alt="Tagliatelle al Tartufo Nero">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Tagliatelle al Tartufo Nero</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Hand-cut tagliatelle, brown butter, fresh shaved black truffle</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">680</span>
+      </div>
+      <div class="hairline"></div>
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="cacio-pepe" aria-label="View details for Cacio e Pepe">
+          <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?q=80&w=300&auto=format&fit=crop" alt="Cacio e Pepe">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Cacio e Pepe</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Pecorino Romano, coarse-cracked black pepper, classic Roman method</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">420</span>
+      </div>
+      <div class="hairline"></div>
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="ravioli-zucca" aria-label="View details for Ravioli di Zucca">
+          <img src="https://images.unsplash.com/photo-1587740908075-9e245070dfaa?q=80&w=300&auto=format&fit=crop" alt="Ravioli di Zucca">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Ravioli di Zucca</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Pumpkin-filled ravioli, sage butter, Parmigiano Reggiano</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">450</span>
+      </div>
+    </div>
+ 
+    <div id="panel-forno" class="menu-panel space-y-8 hidden">
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="margherita-fuoco" aria-label="View details for Margherita del Fuoco">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=300&auto=format&fit=crop" alt="Margherita del Fuoco">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Margherita del Fuoco</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">San Marzano tomato, fresh burrata, organic basil</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">380</span>
+      </div>
+      <div class="hairline"></div>
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="tartufo-funghi" aria-label="View details for Tartufo e Funghi">
+          <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?q=80&w=300&auto=format&fit=crop" alt="Tartufo e Funghi">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Tartufo e Funghi</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Truffle cream, mixed wild mushrooms, fior di latte mozzarella</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">520</span>
+      </div>
+    </div>
+ 
+    <div id="panel-dolci" class="menu-panel space-y-8 hidden">
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="tiramisu-nonna" aria-label="View details for Tiramisù della Nonna">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=300&auto=format&fit=crop" alt="Tiramisù della Nonna">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Tiramisù della Nonna</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Hand-whipped mascarpone, dark-roast espresso, bitter cocoa</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">220</span>
+      </div>
+      <div class="hairline"></div>
+      <div class="menu-card flex items-baseline">
+        <button type="button" class="thumb-trigger dish-trigger" data-dish="panna-cotta" aria-label="View details for Panna Cotta al Limone">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=300&auto=format&fit=crop" alt="Panna Cotta al Limone">
+        </button>
+        <div>
+          <h4 class="font-display text-xl" style="color:var(--cream)">Panna Cotta al Limone</h4>
+          <p class="text-xs mt-1 leading-5" style="color:var(--cream-dim)">Lemon panna cotta, wild berry compote</p>
+        </div>
+        <div class="leader"></div>
+        <span class="font-display text-lg" style="color:var(--ember)">190</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- RESERVE -->
+<section id="reserve" class="relative py-28 md:py-36 overflow-hidden" style="background:var(--burgundy)">
+  <div class="ember-glow"></div>
+  <div class="relative max-w-5xl mx-auto px-6">
+ 
+    <div class="text-center mb-16 reveal">
+      <p class="eyebrow mb-5" style="color:var(--cream)">Reserve Your Table</p>
+      <h2 class="font-display text-4xl md:text-6xl" style="color:var(--cream)">A Seat by the<br><em class="font-light">Fire Awaits</em></h2>
+      <p class="mt-6 text-sm" style="color:var(--cream-dim)">Open Tuesday–Sunday, 17:00–23:00. We recommend booking ahead.</p>
+    </div>
+ 
+    <form id="reserve-form" class="reveal max-w-2xl mx-auto" style="background:rgba(21,19,15,0.35); border:1px solid rgba(246,239,226,0.12); backdrop-filter:blur(6px);" novalidate>
+      <div class="p-8 md:p-12 grid sm:grid-cols-2 gap-x-8 gap-y-8">
+ 
+        <div class="select-wrap">
+          <label for="guests" class="field-label block mb-2">Guests</label>
+          <select id="guests" name="guests" class="lux-input lux-select" required>
+            <option value="" disabled selected>Select party size</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6+ Guests (please call)</option>
+          </select>
+        </div>
+ 
+        <div>
+          <label for="date" class="field-label block mb-2">Date</label>
+          <input type="date" id="date" name="date" class="lux-input" required>
+        </div>
+ 
+        <div class="select-wrap">
+          <label for="time" class="field-label block mb-2">Time</label>
+          <select id="time" name="time" class="lux-input lux-select" required>
+            <option value="" disabled selected>Select a time</option>
+            <option>17:00</option>
+            <option>17:30</option>
+            <option>18:00</option>
+            <option>18:30</option>
+            <option>19:00</option>
+            <option>19:30</option>
+            <option>20:00</option>
+            <option>20:30</option>
+            <option>21:00</option>
+            <option>21:30</option>
+          </select>
+        </div>
+ 
+        <div>
+          <label for="name" class="field-label block mb-2">Name</label>
+          <input type="text" id="name" name="name" class="lux-input" placeholder="Your full name" required>
+        </div>
+ 
+        <div class="sm:col-span-2">
+          <label for="notes" class="field-label block mb-2">Special Requests</label>
+          <textarea id="notes" name="notes" rows="3" class="lux-input" placeholder="e.g. Chef's Counter experience, dietary restrictions, anniversary…"></textarea>
+        </div>
+ 
+      </div>
+ 
+      <div class="px-8 md:px-12 pb-10">
+        <button type="submit" class="submit-btn w-full py-4 text-xs">
+          <span>Confirm Reservation <span class="arrow">→</span></span>
+        </button>
+        <p id="confirm-msg" class="confirm-msg text-center text-xs mt-5 opacity-0" style="color:var(--cream)">
+          Thank you — your table request has been received. We'll confirm by phone shortly.
+        </p>
+      </div>
+    </form>
+ 
+    <p class="text-center eyebrow mt-8 reveal" style="color:rgba(246,239,226,0.6)">Prefer to call? 02-000-1234</p>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer id="visit" class="py-16 px-6 md:px-10" style="background:var(--charcoal)">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 text-sm" style="color:var(--cream-dim)">
+    <div>
+      <p class="font-display text-2xl mb-4" style="color:var(--cream)">Forno Nero</p>
+      <p class="leading-6">42 Soi Thonglor 9<br>Khlong Tan Nuea, Watthana, Bangkok 10110</p>
+    </div>
+    <div>
+      <p class="eyebrow mb-4">Hours</p>
+      <p class="leading-6">Tue–Fri 17:00–23:00<br>Sat–Sun 12:00–23:00<br>Closed Mondays</p>
+    </div>
+    <div>
+      <p class="eyebrow mb-4">Contact</p>
+      <p class="leading-6">02-000-1234<br>reservations@fornonero.co.th</p>
+    </div>
+  </div>
+  <div class="hairline max-w-7xl mx-auto my-10"></div>
+  <p class="text-center text-[0.65rem] eyebrow" style="color:var(--ember-dim)">© 2026 FORNO NERO TRATTORIA — ALL RIGHTS RESERVED</p>
+</footer>
+ 
+<!-- DISH DETAIL MODAL -->
+<div id="dish-modal" class="dish-modal" aria-hidden="true">
+  <div class="dish-modal-backdrop" data-close></div>
+  <div class="dish-modal-panel" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title">
+    <button type="button" class="dish-modal-close" data-close aria-label="Close">×</button>
+    <div class="dish-modal-image">
+      <img id="dish-modal-img" src="" alt="">
+    </div>
+    <div class="dish-modal-body">
+      <p id="dish-modal-cat" class="eyebrow mb-3"></p>
+      <h3 id="dish-modal-title" class="font-display text-3xl mb-3" style="color:var(--cream)"></h3>
+      <p id="dish-modal-desc" class="text-sm leading-7" style="color:var(--cream-dim)"></p>
+      <div class="dish-tags" id="dish-modal-tags"></div>
+      <div class="hairline my-6"></div>
+      <div class="flex items-center justify-between">
+        <span class="eyebrow">Price</span>
+        <span id="dish-modal-price" class="font-display text-3xl" style="color:var(--ember)"></span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- MOBILE STICKY CTA -->
+<div class="sticky-cta px-5 py-4 flex items-center gap-3">
+  <a href="#menu" class="flex-1 btn-ghost text-center text-xs py-3">View Menu</a>
+  <a href="#reserve" class="flex-1 btn-primary text-center text-xs py-3">Reserve</a>
+</div>
+ 
+<script>
+  // Preloader sequence
+  const preloader = document.getElementById('preloader');
+  const removePreloader = ()=>{
+    document.body.classList.remove('lock');
+    preloader.classList.add('leaving');
+    setTimeout(()=>{ preloader.remove(); }, 1100);
+  };
+  window.addEventListener('load', ()=>{
+    setTimeout(removePreloader, 4600);
+  });
+  // Safety fallback in case load event is delayed
+  setTimeout(()=>{ if(document.body.contains(preloader)) removePreloader(); }, 6500);
+ 
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+ 
+  // Menu tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = 'panel-' + tab.dataset.tab;
+      panels.forEach(p=>{
+        p.classList.toggle('hidden', p.id !== target);
+      });
+    });
+  });
+ 
+  // Reservation form
+  const form = document.getElementById('reserve-form');
+  const confirmMsg = document.getElementById('confirm-msg');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    confirmMsg.style.opacity = '1';
+    confirmMsg.style.transform = 'translateY(0)';
+    form.querySelector('.submit-btn').textContent = 'Request Sent';
+    setTimeout(()=>{ form.reset(); }, 50);
+  });
+ 
+  // ---------- Dish detail modal ----------
+  const DISHES = {
+    'burrata': {
+      name: 'Burrata e Pomodorini', category: 'Antipasti', price: '฿390',
+      desc: 'Fresh burrata torn tableside over roasted cherry tomatoes, finished with basil oil and Maldon salt. A cool, creamy opening to the meal.',
+      tags: ['Vegetarian', 'Contains Dairy'],
+      img: 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?q=80&w=900&auto=format&fit=crop'
+    },
+    'carpaccio': {
+      name: 'Carpaccio di Manzo', category: 'Antipasti', price: '฿450',
+      desc: 'Thin-sliced beef tenderloin, hand-shaved parmesan, peppery arugula, and a thread of black truffle oil.',
+      tags: ['Raw', 'Gluten-Free Option'],
+      img: 'https://images.unsplash.com/photo-1432139509613-5c4255815697?q=80&w=900&auto=format&fit=crop'
+    },
+    'polpo': {
+      name: 'Polpo alla Griglia', category: 'Antipasti', price: '฿520',
+      desc: 'Octopus tenderized slow, then finished hard over charcoal. Served with smashed potato and smoked paprika oil.',
+      tags: ['Seafood', 'Gluten-Free'],
+      img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=900&auto=format&fit=crop'
+    },
+    'tagliatelle-tartufo': {
+      name: 'Tagliatelle al Tartufo Nero', category: 'Pasta — Fresh, Hand-Cut', price: '฿680',
+      desc: 'Our 14-hour fermented dough, hand-cut into tagliatelle, tossed in brown butter and finished tableside with fresh shaved black truffle.',
+      tags: ['Vegetarian', 'Contains Gluten', 'Contains Dairy'],
+      img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=900&auto=format&fit=crop'
+    },
+    'cacio-pepe': {
+      name: 'Cacio e Pepe', category: 'Pasta — Fresh, Hand-Cut', price: '฿420',
+      desc: 'Pecorino Romano emulsified into a silken sauce with coarse-cracked black pepper, by the classic Roman method — three ingredients, no shortcuts.',
+      tags: ['Vegetarian', 'Contains Dairy'],
+      img: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?q=80&w=900&auto=format&fit=crop'
+    },
+    'ravioli-zucca': {
+      name: 'Ravioli di Zucca', category: 'Pasta — Fresh, Hand-Cut', price: '฿450',
+      desc: 'Delicate pasta parcels filled with roasted pumpkin, bathed in sage brown butter and finished with Parmigiano Reggiano.',
+      tags: ['Vegetarian', 'Contains Dairy'],
+      img: 'https://images.unsplash.com/photo-1587740908075-9e245070dfaa?q=80&w=900&auto=format&fit=crop'
+    },
+    'margherita-fuoco': {
+      name: 'Margherita del Fuoco', category: 'From the Hearth', price: '฿380',
+      desc: 'San Marzano tomato, fresh burrata, and organic basil, cooked ninety seconds in our 450°C brick oven — char without dryness.',
+      tags: ['Vegetarian', 'Wood-Fired'],
+      img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=900&auto=format&fit=crop'
+    },
+    'tartufo-funghi': {
+      name: 'Tartufo e Funghi', category: 'From the Hearth', price: '฿520',
+      desc: 'A truffle cream base, mixed wild mushrooms, and fior di latte mozzarella, blistered over the open flame.',
+      tags: ['Vegetarian', 'Wood-Fired'],
+      img: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?q=80&w=900&auto=format&fit=crop'
+    },
+    'tiramisu-nonna': {
+      name: 'Tiramisù della Nonna', category: 'Dolci', price: '฿220',
+      desc: 'Hand-whipped mascarpone layered with espresso-soaked savoiardi and bitter cocoa — our grandmother\'s recipe, unchanged.',
+      tags: ['Vegetarian', 'Contains Egg'],
+      img: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=900&auto=format&fit=crop'
+    },
+    'panna-cotta': {
+      name: 'Panna Cotta al Limone', category: 'Dolci', price: '฿190',
+      desc: 'A silken lemon panna cotta, set just enough to hold its shape, finished with a wild berry compote.',
+      tags: ['Vegetarian', 'Gluten-Free'],
+      img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=900&auto=format&fit=crop'
+    }
+  };
+ 
+  const dishModal = document.getElementById('dish-modal');
+  const dishModalImg = document.getElementById('dish-modal-img');
+  const dishModalCat = document.getElementById('dish-modal-cat');
+  const dishModalTitle = document.getElementById('dish-modal-title');
+  const dishModalDesc = document.getElementById('dish-modal-desc');
+  const dishModalPrice = document.getElementById('dish-modal-price');
+  const dishModalTags = document.getElementById('dish-modal-tags');
+  let lastFocused = null;
+ 
+  function openDish(id){
+    const dish = DISHES[id];
+    if(!dish) return;
+    dishModalImg.src = dish.img;
+    dishModalImg.alt = dish.name;
+    dishModalCat.textContent = dish.category;
+    dishModalTitle.textContent = dish.name;
+    dishModalDesc.textContent = dish.desc;
+    dishModalPrice.textContent = dish.price;
+    dishModalTags.innerHTML = dish.tags.map(t => `<span class="dish-tag">${t}</span>`).join('');
+    lastFocused = document.activeElement;
+    dishModal.classList.add('open');
+    dishModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    dishModal.querySelector('.dish-modal-close').focus();
+  }
+ 
+  function closeDish(){
+    dishModal.classList.remove('open');
+    dishModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(lastFocused) lastFocused.focus();
+  }
+ 
+  document.querySelectorAll('[data-dish]').forEach(el=>{
+    el.addEventListener('click', ()=> openDish(el.dataset.dish));
+  });
+  dishModal.querySelectorAll('[data-close]').forEach(el=>{
+    el.addEventListener('click', closeDish);
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && dishModal.classList.contains('open')) closeDish();
+  });
+</script>
+ 
+</body>
+</html>
